@@ -1,0 +1,27 @@
+
+name: Compilar Mini Deeeep 3DS
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkitarm
+      options: --user 1001
+
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Compilar juego
+        run: make -j$(nproc --all)
+
+      - name: Guardar archivo 3DSX
+        uses: actions/upload-artifact@v4
+        with:
+          name: Mini-Deeeep-3DS
+          path: "*.3dsx"
+          
